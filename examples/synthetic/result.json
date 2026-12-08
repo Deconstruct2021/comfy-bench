@@ -1,0 +1,851 @@
+{
+  "schema_version": 1,
+  "comfy_bench_version": "0.1.0",
+  "kind": "synthetic_example",
+  "synthetic": true,
+  "label": "SYNTHETIC EXAMPLE DATA FROM THE FAKE SERVER. Not a measurement.",
+  "status": "complete",
+  "error": null,
+  "created_utc": "2026-12-08T07:35:21Z",
+  "suite": {
+    "id": "standard",
+    "title": "Standard",
+    "description": "Image generation at two resolutions and one larger batch, plus an upscale that encodes and decodes through the VAE a second time. Core ComfyUI nodes only. The checkpoint file is not included.",
+    "seed": 1,
+    "warmup": 1,
+    "runs": 3
+  },
+  "environment": {
+    "comfyui_version": "0.0.0-fake",
+    "pytorch_version": "2.5.0+cpu",
+    "accelerator": "cpu",
+    "gpu_name": "FakeGPU",
+    "gpu_name_redacted": false,
+    "device_type": "cpu",
+    "device_index": 0,
+    "comfyui_os": "Linux",
+    "comfyui_python": "3.12.0",
+    "runner_os": "Linux",
+    "runner_os_release": "synthetic",
+    "runner_arch": "synthetic",
+    "runner_python": "3.12.0",
+    "vram_tools": {
+      "nvidia_smi": false,
+      "rocm_smi": false
+    }
+  },
+  "models": [
+    {
+      "slot": "checkpoint",
+      "kind": "checkpoint",
+      "comfyui_name": "bench-checkpoint.safetensors",
+      "filename": "bench-checkpoint.safetensors",
+      "size_bytes": 17,
+      "sha256": null,
+      "sha256_computed": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "txt2img_512",
+      "title": "Text to image, 512x512, batch 1",
+      "description": "20 steps, euler, normal scheduler, cfg 7, denoise 1. The seed comes from the suite.",
+      "nodes_required": [
+        "CLIPTextEncode",
+        "CheckpointLoaderSimple",
+        "EmptyLatentImage",
+        "KSampler",
+        "SaveImage",
+        "VAEDecode"
+      ],
+      "settings": {
+        "samplers": [
+          {
+            "node": "3",
+            "steps": 20,
+            "cfg": 7,
+            "sampler_name": "euler",
+            "scheduler": "normal",
+            "denoise": 1,
+            "seed": 1
+          }
+        ],
+        "latents": [
+          {
+            "node": "5",
+            "width": 512,
+            "height": 512,
+            "batch_size": 1
+          }
+        ],
+        "image_scales": [],
+        "latent_scales": [],
+        "vae_decodes": 1,
+        "vae_encodes": 0
+      },
+      "warmup_discarded": 1,
+      "warmup_cached": false,
+      "runs": [
+        {
+          "index": 1,
+          "wall_s": 0.602333,
+          "server_elapsed_s": 0.404,
+          "it_per_s": 49.459238,
+          "time_to_first_step_s": 0.215718,
+          "steps_completed": 20,
+          "steps_total": 20,
+          "samplers": [
+            {
+              "node": "3",
+              "steps_completed": 20,
+              "steps_total": 20,
+              "it_per_s": 49.459238
+            }
+          ],
+          "cached": false,
+          "cached_nodes": [],
+          "valid": true,
+          "invalid_reason": null,
+          "error": null,
+          "vram": {
+            "peak_used_bytes": 3000000000,
+            "source": "system_stats",
+            "system_stats_peak_used_bytes": 3000000000,
+            "system_stats_total_bytes": 8000000000,
+            "torch_peak_used_bytes": 3000000000,
+            "nvidia_smi_peak_used_bytes": null,
+            "rocm_smi_peak_used_bytes": null,
+            "samples": {
+              "system_stats": 13,
+              "nvidia_smi": 0,
+              "rocm_smi": 0
+            }
+          }
+        },
+        {
+          "index": 2,
+          "wall_s": 0.601671,
+          "server_elapsed_s": 0.403,
+          "it_per_s": 49.636628,
+          "time_to_first_step_s": 0.216065,
+          "steps_completed": 20,
+          "steps_total": 20,
+          "samplers": [
+            {
+              "node": "3",
+              "steps_completed": 20,
+              "steps_total": 20,
+              "it_per_s": 49.636628
+            }
+          ],
+          "cached": false,
+          "cached_nodes": [],
+          "valid": true,
+          "invalid_reason": null,
+          "error": null,
+          "vram": {
+            "peak_used_bytes": 3000000000,
+            "source": "system_stats",
+            "system_stats_peak_used_bytes": 3000000000,
+            "system_stats_total_bytes": 8000000000,
+            "torch_peak_used_bytes": 3000000000,
+            "nvidia_smi_peak_used_bytes": null,
+            "rocm_smi_peak_used_bytes": null,
+            "samples": {
+              "system_stats": 13,
+              "nvidia_smi": 0,
+              "rocm_smi": 0
+            }
+          }
+        },
+        {
+          "index": 3,
+          "wall_s": 0.602054,
+          "server_elapsed_s": 0.405,
+          "it_per_s": 49.466911,
+          "time_to_first_step_s": 0.215834,
+          "steps_completed": 20,
+          "steps_total": 20,
+          "samplers": [
+            {
+              "node": "3",
+              "steps_completed": 20,
+              "steps_total": 20,
+              "it_per_s": 49.466911
+            }
+          ],
+          "cached": false,
+          "cached_nodes": [],
+          "valid": true,
+          "invalid_reason": null,
+          "error": null,
+          "vram": {
+            "peak_used_bytes": 3000000000,
+            "source": "system_stats",
+            "system_stats_peak_used_bytes": 3000000000,
+            "system_stats_total_bytes": 8000000000,
+            "torch_peak_used_bytes": 3000000000,
+            "nvidia_smi_peak_used_bytes": null,
+            "rocm_smi_peak_used_bytes": null,
+            "samples": {
+              "system_stats": 13,
+              "nvidia_smi": 0,
+              "rocm_smi": 0
+            }
+          }
+        }
+      ],
+      "summary": {
+        "valid_runs": 3,
+        "wall_s": {
+          "n": 3,
+          "median": 0.602054,
+          "spread": 0.000331,
+          "min": 0.601671,
+          "max": 0.602333,
+          "q1": 0.601862,
+          "q3": 0.602194
+        },
+        "it_per_s": {
+          "n": 3,
+          "median": 49.466911,
+          "spread": 0.088695,
+          "min": 49.459238,
+          "max": 49.636628,
+          "q1": 49.463075,
+          "q3": 49.55177
+        },
+        "time_to_first_step_s": {
+          "n": 3,
+          "median": 0.215834,
+          "spread": 0.000174,
+          "min": 0.215718,
+          "max": 0.216065,
+          "q1": 0.215776,
+          "q3": 0.21595
+        },
+        "peak_vram_bytes": {
+          "n": 3,
+          "median": 3000000000,
+          "spread": 0.0,
+          "min": 3000000000,
+          "max": 3000000000,
+          "q1": 3000000000,
+          "q3": 3000000000
+        }
+      },
+      "notes": [],
+      "error": null
+    },
+    {
+      "id": "txt2img_1024",
+      "title": "Text to image, 1024x1024, batch 1",
+      "description": "Same sampler settings as the 512 case, at 1024x1024.",
+      "nodes_required": [
+        "CLIPTextEncode",
+        "CheckpointLoaderSimple",
+        "EmptyLatentImage",
+        "KSampler",
+        "SaveImage",
+        "VAEDecode"
+      ],
+      "settings": {
+        "samplers": [
+          {
+            "node": "3",
+            "steps": 20,
+            "cfg": 7,
+            "sampler_name": "euler",
+            "scheduler": "normal",
+            "denoise": 1,
+            "seed": 1
+          }
+        ],
+        "latents": [
+          {
+            "node": "5",
+            "width": 1024,
+            "height": 1024,
+            "batch_size": 1
+          }
+        ],
+        "image_scales": [],
+        "latent_scales": [],
+        "vae_decodes": 1,
+        "vae_encodes": 0
+      },
+      "warmup_discarded": 1,
+      "warmup_cached": false,
+      "runs": [
+        {
+          "index": 1,
+          "wall_s": 0.60131,
+          "server_elapsed_s": 0.404,
+          "it_per_s": 49.491845,
+          "time_to_first_step_s": 0.215102,
+          "steps_completed": 20,
+          "steps_total": 20,
+          "samplers": [
+            {
+              "node": "3",
+              "steps_completed": 20,
+              "steps_total": 20,
+              "it_per_s": 49.491845
+            }
+          ],
+          "cached": false,
+          "cached_nodes": [],
+          "valid": true,
+          "invalid_reason": null,
+          "error": null,
+          "vram": {
+            "peak_used_bytes": 3000000000,
+            "source": "system_stats",
+            "system_stats_peak_used_bytes": 3000000000,
+            "system_stats_total_bytes": 8000000000,
+            "torch_peak_used_bytes": 3000000000,
+            "nvidia_smi_peak_used_bytes": null,
+            "rocm_smi_peak_used_bytes": null,
+            "samples": {
+              "system_stats": 13,
+              "nvidia_smi": 0,
+              "rocm_smi": 0
+            }
+          }
+        },
+        {
+          "index": 2,
+          "wall_s": 0.602102,
+          "server_elapsed_s": 0.404,
+          "it_per_s": 49.52258,
+          "time_to_first_step_s": 0.216637,
+          "steps_completed": 20,
+          "steps_total": 20,
+          "samplers": [
+            {
+              "node": "3",
+              "steps_completed": 20,
+              "steps_total": 20,
+              "it_per_s": 49.52258
+            }
+          ],
+          "cached": false,
+          "cached_nodes": [],
+          "valid": true,
+          "invalid_reason": null,
+          "error": null,
+          "vram": {
+            "peak_used_bytes": 3000000000,
+            "source": "system_stats",
+            "system_stats_peak_used_bytes": 3000000000,
+            "system_stats_total_bytes": 8000000000,
+            "torch_peak_used_bytes": 3000000000,
+            "nvidia_smi_peak_used_bytes": null,
+            "rocm_smi_peak_used_bytes": null,
+            "samples": {
+              "system_stats": 13,
+              "nvidia_smi": 0,
+              "rocm_smi": 0
+            }
+          }
+        },
+        {
+          "index": 3,
+          "wall_s": 0.603121,
+          "server_elapsed_s": 0.403,
+          "it_per_s": 49.566171,
+          "time_to_first_step_s": 0.217456,
+          "steps_completed": 20,
+          "steps_total": 20,
+          "samplers": [
+            {
+              "node": "3",
+              "steps_completed": 20,
+              "steps_total": 20,
+              "it_per_s": 49.566171
+            }
+          ],
+          "cached": false,
+          "cached_nodes": [],
+          "valid": true,
+          "invalid_reason": null,
+          "error": null,
+          "vram": {
+            "peak_used_bytes": 3000000000,
+            "source": "system_stats",
+            "system_stats_peak_used_bytes": 3000000000,
+            "system_stats_total_bytes": 8000000000,
+            "torch_peak_used_bytes": 3000000000,
+            "nvidia_smi_peak_used_bytes": null,
+            "rocm_smi_peak_used_bytes": null,
+            "samples": {
+              "system_stats": 13,
+              "nvidia_smi": 0,
+              "rocm_smi": 0
+            }
+          }
+        }
+      ],
+      "summary": {
+        "valid_runs": 3,
+        "wall_s": {
+          "n": 3,
+          "median": 0.602102,
+          "spread": 0.000906,
+          "min": 0.60131,
+          "max": 0.603121,
+          "q1": 0.601706,
+          "q3": 0.602612
+        },
+        "it_per_s": {
+          "n": 3,
+          "median": 49.52258,
+          "spread": 0.037163,
+          "min": 49.491845,
+          "max": 49.566171,
+          "q1": 49.507212,
+          "q3": 49.544376
+        },
+        "time_to_first_step_s": {
+          "n": 3,
+          "median": 0.216637,
+          "spread": 0.001177,
+          "min": 0.215102,
+          "max": 0.217456,
+          "q1": 0.215869,
+          "q3": 0.217047
+        },
+        "peak_vram_bytes": {
+          "n": 3,
+          "median": 3000000000,
+          "spread": 0.0,
+          "min": 3000000000,
+          "max": 3000000000,
+          "q1": 3000000000,
+          "q3": 3000000000
+        }
+      },
+      "notes": [],
+      "error": null
+    },
+    {
+      "id": "txt2img_512_batch4",
+      "title": "Text to image, 512x512, batch 4",
+      "description": "Same sampler settings as the 512 case, with batch size 4.",
+      "nodes_required": [
+        "CLIPTextEncode",
+        "CheckpointLoaderSimple",
+        "EmptyLatentImage",
+        "KSampler",
+        "SaveImage",
+        "VAEDecode"
+      ],
+      "settings": {
+        "samplers": [
+          {
+            "node": "3",
+            "steps": 20,
+            "cfg": 7,
+            "sampler_name": "euler",
+            "scheduler": "normal",
+            "denoise": 1,
+            "seed": 1
+          }
+        ],
+        "latents": [
+          {
+            "node": "5",
+            "width": 512,
+            "height": 512,
+            "batch_size": 4
+          }
+        ],
+        "image_scales": [],
+        "latent_scales": [],
+        "vae_decodes": 1,
+        "vae_encodes": 0
+      },
+      "warmup_discarded": 1,
+      "warmup_cached": false,
+      "runs": [
+        {
+          "index": 1,
+          "wall_s": 0.604119,
+          "server_elapsed_s": 0.405,
+          "it_per_s": 49.358995,
+          "time_to_first_step_s": 0.216297,
+          "steps_completed": 20,
+          "steps_total": 20,
+          "samplers": [
+            {
+              "node": "3",
+              "steps_completed": 20,
+              "steps_total": 20,
+              "it_per_s": 49.358995
+            }
+          ],
+          "cached": false,
+          "cached_nodes": [],
+          "valid": true,
+          "invalid_reason": null,
+          "error": null,
+          "vram": {
+            "peak_used_bytes": 3000000000,
+            "source": "system_stats",
+            "system_stats_peak_used_bytes": 3000000000,
+            "system_stats_total_bytes": 8000000000,
+            "torch_peak_used_bytes": 3000000000,
+            "nvidia_smi_peak_used_bytes": null,
+            "rocm_smi_peak_used_bytes": null,
+            "samples": {
+              "system_stats": 13,
+              "nvidia_smi": 0,
+              "rocm_smi": 0
+            }
+          }
+        },
+        {
+          "index": 2,
+          "wall_s": 0.602914,
+          "server_elapsed_s": 0.405,
+          "it_per_s": 49.393801,
+          "time_to_first_step_s": 0.21532,
+          "steps_completed": 20,
+          "steps_total": 20,
+          "samplers": [
+            {
+              "node": "3",
+              "steps_completed": 20,
+              "steps_total": 20,
+              "it_per_s": 49.393801
+            }
+          ],
+          "cached": false,
+          "cached_nodes": [],
+          "valid": true,
+          "invalid_reason": null,
+          "error": null,
+          "vram": {
+            "peak_used_bytes": 3000000000,
+            "source": "system_stats",
+            "system_stats_peak_used_bytes": 3000000000,
+            "system_stats_total_bytes": 8000000000,
+            "torch_peak_used_bytes": 3000000000,
+            "nvidia_smi_peak_used_bytes": null,
+            "rocm_smi_peak_used_bytes": null,
+            "samples": {
+              "system_stats": 13,
+              "nvidia_smi": 0,
+              "rocm_smi": 0
+            }
+          }
+        },
+        {
+          "index": 3,
+          "wall_s": 0.602616,
+          "server_elapsed_s": 0.404,
+          "it_per_s": 49.523691,
+          "time_to_first_step_s": 0.216082,
+          "steps_completed": 20,
+          "steps_total": 20,
+          "samplers": [
+            {
+              "node": "3",
+              "steps_completed": 20,
+              "steps_total": 20,
+              "it_per_s": 49.523691
+            }
+          ],
+          "cached": false,
+          "cached_nodes": [],
+          "valid": true,
+          "invalid_reason": null,
+          "error": null,
+          "vram": {
+            "peak_used_bytes": 3000000000,
+            "source": "system_stats",
+            "system_stats_peak_used_bytes": 3000000000,
+            "system_stats_total_bytes": 8000000000,
+            "torch_peak_used_bytes": 3000000000,
+            "nvidia_smi_peak_used_bytes": null,
+            "rocm_smi_peak_used_bytes": null,
+            "samples": {
+              "system_stats": 13,
+              "nvidia_smi": 0,
+              "rocm_smi": 0
+            }
+          }
+        }
+      ],
+      "summary": {
+        "valid_runs": 3,
+        "wall_s": {
+          "n": 3,
+          "median": 0.602914,
+          "spread": 0.000752,
+          "min": 0.602616,
+          "max": 0.604119,
+          "q1": 0.602765,
+          "q3": 0.603517
+        },
+        "it_per_s": {
+          "n": 3,
+          "median": 49.393801,
+          "spread": 0.082348,
+          "min": 49.358995,
+          "max": 49.523691,
+          "q1": 49.376398,
+          "q3": 49.458746
+        },
+        "time_to_first_step_s": {
+          "n": 3,
+          "median": 0.216082,
+          "spread": 0.000488,
+          "min": 0.21532,
+          "max": 0.216297,
+          "q1": 0.215701,
+          "q3": 0.216189
+        },
+        "peak_vram_bytes": {
+          "n": 3,
+          "median": 3000000000,
+          "spread": 0.0,
+          "min": 3000000000,
+          "max": 3000000000,
+          "q1": 3000000000,
+          "q3": 3000000000
+        }
+      },
+      "notes": [],
+      "error": null
+    },
+    {
+      "id": "upscale_vae",
+      "title": "Upscale with a second VAE pass",
+      "description": "15 steps at 512x512, decode, scale the image to 1024x1024, encode, 10 steps at denoise 0.45, decode again.",
+      "nodes_required": [
+        "CLIPTextEncode",
+        "CheckpointLoaderSimple",
+        "EmptyLatentImage",
+        "ImageScale",
+        "KSampler",
+        "SaveImage",
+        "VAEDecode",
+        "VAEEncode"
+      ],
+      "settings": {
+        "samplers": [
+          {
+            "node": "3",
+            "steps": 15,
+            "cfg": 7,
+            "sampler_name": "euler",
+            "scheduler": "normal",
+            "denoise": 1,
+            "seed": 1
+          },
+          {
+            "node": "12",
+            "steps": 10,
+            "cfg": 7,
+            "sampler_name": "euler",
+            "scheduler": "normal",
+            "denoise": 0.45,
+            "seed": 1
+          }
+        ],
+        "latents": [
+          {
+            "node": "5",
+            "width": 512,
+            "height": 512,
+            "batch_size": 1
+          }
+        ],
+        "image_scales": [
+          {
+            "node": "10",
+            "width": 1024,
+            "height": 1024,
+            "upscale_method": "bicubic"
+          }
+        ],
+        "latent_scales": [],
+        "vae_decodes": 2,
+        "vae_encodes": 1
+      },
+      "warmup_discarded": 1,
+      "warmup_cached": false,
+      "runs": [
+        {
+          "index": 1,
+          "wall_s": 0.703639,
+          "server_elapsed_s": 0.504,
+          "it_per_s": 49.668885,
+          "time_to_first_step_s": 0.216547,
+          "steps_completed": 25,
+          "steps_total": 25,
+          "samplers": [
+            {
+              "node": "12",
+              "steps_completed": 10,
+              "steps_total": 10,
+              "it_per_s": 49.668147
+            },
+            {
+              "node": "3",
+              "steps_completed": 15,
+              "steps_total": 15,
+              "it_per_s": 49.669359
+            }
+          ],
+          "cached": false,
+          "cached_nodes": [],
+          "valid": true,
+          "invalid_reason": null,
+          "error": null,
+          "vram": {
+            "peak_used_bytes": 3000000000,
+            "source": "system_stats",
+            "system_stats_peak_used_bytes": 3000000000,
+            "system_stats_total_bytes": 8000000000,
+            "torch_peak_used_bytes": 3000000000,
+            "nvidia_smi_peak_used_bytes": null,
+            "rocm_smi_peak_used_bytes": null,
+            "samples": {
+              "system_stats": 15,
+              "nvidia_smi": 0,
+              "rocm_smi": 0
+            }
+          }
+        },
+        {
+          "index": 2,
+          "wall_s": 0.704444,
+          "server_elapsed_s": 0.506,
+          "it_per_s": 49.356297,
+          "time_to_first_step_s": 0.215444,
+          "steps_completed": 25,
+          "steps_total": 25,
+          "samplers": [
+            {
+              "node": "12",
+              "steps_completed": 10,
+              "steps_total": 10,
+              "it_per_s": 49.330516
+            },
+            {
+              "node": "3",
+              "steps_completed": 15,
+              "steps_total": 15,
+              "it_per_s": 49.372885
+            }
+          ],
+          "cached": false,
+          "cached_nodes": [],
+          "valid": true,
+          "invalid_reason": null,
+          "error": null,
+          "vram": {
+            "peak_used_bytes": 3000000000,
+            "source": "system_stats",
+            "system_stats_peak_used_bytes": 3000000000,
+            "system_stats_total_bytes": 8000000000,
+            "torch_peak_used_bytes": 3000000000,
+            "nvidia_smi_peak_used_bytes": null,
+            "rocm_smi_peak_used_bytes": null,
+            "samples": {
+              "system_stats": 15,
+              "nvidia_smi": 0,
+              "rocm_smi": 0
+            }
+          }
+        },
+        {
+          "index": 3,
+          "wall_s": 0.701864,
+          "server_elapsed_s": 0.504,
+          "it_per_s": 49.583371,
+          "time_to_first_step_s": 0.215032,
+          "steps_completed": 25,
+          "steps_total": 25,
+          "samplers": [
+            {
+              "node": "12",
+              "steps_completed": 10,
+              "steps_total": 10,
+              "it_per_s": 49.541053
+            },
+            {
+              "node": "3",
+              "steps_completed": 15,
+              "steps_total": 15,
+              "it_per_s": 49.610613
+            }
+          ],
+          "cached": false,
+          "cached_nodes": [],
+          "valid": true,
+          "invalid_reason": null,
+          "error": null,
+          "vram": {
+            "peak_used_bytes": 3000000000,
+            "source": "system_stats",
+            "system_stats_peak_used_bytes": 3000000000,
+            "system_stats_total_bytes": 8000000000,
+            "torch_peak_used_bytes": 3000000000,
+            "nvidia_smi_peak_used_bytes": null,
+            "rocm_smi_peak_used_bytes": null,
+            "samples": {
+              "system_stats": 15,
+              "nvidia_smi": 0,
+              "rocm_smi": 0
+            }
+          }
+        }
+      ],
+      "summary": {
+        "valid_runs": 3,
+        "wall_s": {
+          "n": 3,
+          "median": 0.703639,
+          "spread": 0.00129,
+          "min": 0.701864,
+          "max": 0.704444,
+          "q1": 0.702751,
+          "q3": 0.704041
+        },
+        "it_per_s": {
+          "n": 3,
+          "median": 49.583371,
+          "spread": 0.156294,
+          "min": 49.356297,
+          "max": 49.668885,
+          "q1": 49.469834,
+          "q3": 49.626128
+        },
+        "time_to_first_step_s": {
+          "n": 3,
+          "median": 0.215444,
+          "spread": 0.000758,
+          "min": 0.215032,
+          "max": 0.216547,
+          "q1": 0.215238,
+          "q3": 0.215996
+        },
+        "peak_vram_bytes": {
+          "n": 3,
+          "median": 3000000000,
+          "spread": 0.0,
+          "min": 3000000000,
+          "max": 3000000000,
+          "q1": 3000000000,
+          "q3": 3000000000
+        }
+      },
+      "notes": [],
+      "error": null
+    }
+  ],
+  "not_run": []
+}
