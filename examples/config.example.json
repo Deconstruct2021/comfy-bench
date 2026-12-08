@@ -1,0 +1,8 @@
+{
+  "models": {
+    "checkpoint": {
+      "name": "your-checkpoint.safetensors",
+      "path": "PATH_TO_LOCAL_COPY"
+    }
+  }
+}

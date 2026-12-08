@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "standard",
+  "title": "Standard",
+  "description": "Image generation at two resolutions and one larger batch, plus an upscale that encodes and decodes through the VAE a second time. Core ComfyUI nodes only. The checkpoint file is not included.",
+  "defaults": {
+    "warmup": 1,
+    "runs": 3,
+    "seed": 1,
+    "timeout_s": 3600,
+    "poll_interval_s": 0.2
+  },
+  "models": {
+    "checkpoint": {
+      "kind": "checkpoint",
+      "description": "A checkpoint already listed by CheckpointLoaderSimple. comfy-bench does not download it."
+    }
+  },
+  "cases": [
+    {
+      "id": "txt2img_512",
+      "title": "Text to image, 512x512, batch 1",
+      "description": "20 steps, euler, normal scheduler, cfg 7, denoise 1. The seed comes from the suite.",
+      "workflow": "txt2img_512.json"
+    },
+    {
+      "id": "txt2img_1024",
+      "title": "Text to image, 1024x1024, batch 1",
+      "description": "Same sampler settings as the 512 case, at 1024x1024.",
+      "workflow": "txt2img_1024.json"
+    },
+    {
+      "id": "txt2img_512_batch4",
+      "title": "Text to image, 512x512, batch 4",
+      "description": "Same sampler settings as the 512 case, with batch size 4.",
+      "workflow": "txt2img_512_batch4.json"
+    },
+    {
+      "id": "upscale_vae",
+      "title": "Upscale with a second VAE pass",
+      "description": "15 steps at 512x512, decode, scale the image to 1024x1024, encode, 10 steps at denoise 0.45, decode again.",
+      "workflow": "upscale_vae.json"
+    }
+  ]
+}
